@@ -1,0 +1,93 @@
+I need you to debug and FIX why student and parent dashboards show no data.
+
+Context:
+- Teacher dashboard works correctly
+- Students and parents access via /student?cup=XXX and /parent?cup=XXX
+- Attendance, students, sections, and justifications already exist
+- Supabase is used with RLS enabled
+
+Problem:
+Students and parents load successfully but see empty data (no attendance, no student info)
+
+Your task:
+
+1. VERIFY DATA FLOW
+- Check how CUP is used to fetch the student
+- Ensure student is correctly fetched by cup
+- Confirm student has:
+  - id
+  - school_id
+  - section_id
+
+2. FIX STUDENT QUERY
+- Ensure student dashboard:
+  - fetches student by CUP
+  - then fetches attendance WHERE student_id = student.id
+- Add console logs to confirm data is returned
+
+3. FIX PARENT QUERY
+- Same logic as student:
+  - find student by CUP
+  - fetch attendance by student_id
+  - fetch justifications by attendance_id
+
+4. CHECK RLS POLICIES (CRITICAL)
+In Supabase:
+
+- Students should be readable when CUP is provided
+- Attendance should be readable by student_id
+- Justifications should be readable by attendance_id
+
+If missing, create policies like:
+
+CREATE POLICY "Students can read by CUP"
+ON students
+FOR SELECT
+USING (true);
+
+CREATE POLICY "Attendance readable by student"
+ON attendance
+FOR SELECT
+USING (true);
+
+CREATE POLICY "Justifications readable"
+ON justifications
+FOR SELECT
+USING (true);
+
+(We will secure later, for now we need it working)
+
+5. VERIFY RELATIONSHIPS
+Ensure:
+- attendance.student_id matches students.id
+- students.section_id exists
+- attendance records actually exist in DB
+
+6. ADD DEBUG UI
+In both dashboards:
+- Show:
+  - "Student loaded: YES/NO"
+  - "Attendance records: X"
+  - student_id being used
+
+7. FIX EMPTY STATES
+If no attendance:
+- Show friendly message instead of blank screen
+
+8. FINAL GOAL
+After fix:
+- Student sees attendance list
+- Parent sees attendance + upload button
+- Data matches teacher records
+
+IMPORTANT:
+Do NOT redesign UI.
+Focus ONLY on:
+- fixing queries
+- fixing data access
+- fixing Supabase permissions
+
+Return:
+- exact fixes made
+- any SQL policies added
+- confirmation that data now loads
