@@ -1,0 +1,208 @@
+Quiero mejorar mi sistema actual basado en Supabase para implementar roles reales y generar datos de prueba completos para una demo funcional.
+
+### 🎯 OBJETIVO
+
+Crear un sistema multi-centro educativo con roles:
+
+* admin (centro educativo)
+* docente
+* estudiante
+* padre
+
+Y poblar la base de datos con datos realistas para pruebas.
+
+---
+
+## 🧠 MODELO DE NEGOCIO
+
+* Un centro educativo (school) crea su cuenta → obtiene un `school_id`
+* Cada centro tiene varios docentes
+* Cada docente crea UNA sección
+* Cada sección tiene 10 estudiantes
+* Cada estudiante tiene 1 padre asociado
+* Estudiante y padre usan el mismo CUP pero con cuentas distintas
+
+---
+
+## 🔐 ROLES Y LOGIN
+
+### Admin (centro educativo)
+
+* Login con:
+
+  * school_id
+  * password
+
+### Docente
+
+* Login con:
+
+  * email
+  * password
+
+### Estudiante
+
+* Login con:
+
+  * CUP
+  * password
+
+### Padre
+
+* Login con:
+
+  * CUP
+  * password
+
+---
+
+## 🗄️ ESTRUCTURA DE TABLAS (si falta alguna, crearla)
+
+* schools (id, name, code, password)
+* teachers (id, name, email, password, school_id)
+* sections (id, name, teacher_id, school_id)
+* students (id, name, cup, password, section_id, school_id)
+* parents (id, name, cup, password, student_id)
+* attendance (id, student_id, date, status)
+* justifications (id, student_id, date, reason)
+
+---
+
+## 🌱 SEED DATA (MUY IMPORTANTE)
+
+Generar automáticamente:
+
+### 🏫 2 centros educativos
+
+1. Colegio Rubén Darío
+
+   * code: CRD001
+   * password: admin123
+
+2. Instituto Nacional
+
+   * code: INAM001
+   * password: admin123
+
+---
+
+### 👨‍🏫 Por cada centro:
+
+* 6 docentes
+* Formato:
+
+  * nombre: Docente 1, Docente 2...
+  * email: [docente1@demo.com](mailto:docente1@demo.com)
+  * password: 123456
+
+---
+
+### 📚 Por cada docente:
+
+* 1 sección:
+
+  * 7A, 8B, 9C, etc.
+
+---
+
+### 👨‍🎓 Por cada docente:
+
+* 10 estudiantes
+* Total por centro: 60 estudiantes
+
+Formato:
+
+* nombre: Estudiante 1, Estudiante 2...
+* CUP:
+
+  * CRD001-7A-01
+  * CRD001-7A-02
+* password: 1234
+
+---
+
+### 👨‍👩‍👦 Por cada estudiante:
+
+* 1 padre
+
+Formato:
+
+* nombre: Padre 1, Padre 2...
+* CUP: igual que estudiante
+* password: 1234
+
+---
+
+### 📊 Attendance:
+
+* 5 registros por estudiante
+* estados: presente / ausente
+* algunos con justificación
+
+---
+
+## 🔑 REGLAS DE ACCESO
+
+Implementar lógica:
+
+* Admin:
+
+  * puede ver todo su centro
+
+* Docente:
+
+  * puede ver todas las secciones
+  * SOLO puede editar su sección
+
+* Estudiante:
+
+  * solo ve sus datos
+
+* Padre:
+
+  * solo ve datos de su hijo (por CUP)
+
+---
+
+## 🧪 NECESITO COMO OUTPUT
+
+1. Script de seed completo funcionando con Supabase
+2. Datos claros para pruebas:
+
+### Admin:
+
+* CRD001 / admin123
+* INAM001 / admin123
+
+### Docentes:
+
+* [docente1@demo.com](mailto:docente1@demo.com) / 123456
+
+### Estudiantes:
+
+* CRD001-7A-01 / 1234
+
+### Padres:
+
+* CRD001-7A-01 / 1234
+
+---
+
+## ⚠️ IMPORTANTE
+
+* No usar datos reales
+* Todo es para demo
+* Evitar duplicados (usar constraints si es posible)
+* Asegurar relaciones correctas (foreign keys)
+
+---
+
+## 🎯 BONUS (si puedes)
+
+* Crear endpoint/login handler para cada tipo de usuario
+* Validar rol automáticamente después del login
+* Retornar datos del usuario según su rol
+
+---
+
+Genera todo listo para ejecutar en Supabase con un solo script.
