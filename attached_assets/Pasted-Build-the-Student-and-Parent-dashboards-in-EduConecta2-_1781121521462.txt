@@ -1,0 +1,172 @@
+Build the Student and Parent dashboards in EduConecta2.
+
+==================================================
+CONTEXT
+=======
+
+EduConecta2 is a school management system used in Nicaragua.
+
+The system supports multiple schools (centros educativos).
+
+Each school is identified by a unique school_code.
+
+Students are identified by CUP.
+
+IMPORTANT:
+Data MUST be isolated by school.
+Students from one school must NEVER appear in another school.
+
+==================================================
+CRITICAL DATA RULES (VERY IMPORTANT)
+====================================
+
+1. Get logged user:
+
+   * user.id
+   * user.cup
+   * user.school_id (or school_code)
+
+2. Find student:
+   students.cup = user.cup
+
+3. VALIDATE:
+   student.school_id === user.school_id
+
+   If NOT:
+   → DO NOT LOAD DATA
+   → return empty state or error
+
+4. ALL queries MUST include:
+   student_id AND school_id
+
+==================================================
+STUDENT DASHBOARD
+=================
+
+Create a simple, mobile-friendly dashboard.
+
+SHOW:
+
+* Student name
+* Section name
+
+---
+
+## ATTENDANCE LIST
+
+Load attendance:
+
+* filter by:
+  student_id = current student
+  AND school_id = current school
+
+* order:
+  date DESC
+
+* group by:
+  date + block
+
+SHOW per record:
+
+* Date
+* Block (1–6)
+* Status:
+
+  PRESENTE → green
+  AUSENTE → red
+  JUSTIFICADO → yellow
+
+---
+
+## ABSENCE ACTION
+
+If status = AUSENTE:
+
+Show button:
+"Justificar ausencia"
+
+(No upload here, just UI indicator)
+
+==================================================
+PARENT DASHBOARD
+================
+
+Same as Student Dashboard BUT:
+
+If status = AUSENTE:
+
+Show button:
+"Subir comprobante"
+
+---
+
+## UPLOAD FEATURE
+
+When clicking:
+
+1. Upload file (image or PDF)
+2. Store file (use existing upload system)
+3. Create record in "justifications":
+
+Fields:
+
+* student_id
+* attendance_id
+* school_id
+* file_url
+* status = "pending"
+
+==================================================
+DATABASE RULES
+==============
+
+* Do NOT allow duplicate justifications for same attendance_id
+* Enforce school isolation in every query
+* Always filter by:
+  student_id AND school_id
+
+==================================================
+UI REQUIREMENTS
+===============
+
+* Clean card layout
+* Mobile-first design
+* Large readable text
+* Color indicators:
+
+  green = presente
+  red = ausente
+  yellow = justificado
+
+==================================================
+IMPORTANT RESTRICTIONS
+======================
+
+Do NOT add:
+
+* analytics
+* charts
+* graphs
+* advanced filters
+
+Keep it SIMPLE and FAST.
+
+==================================================
+GOAL
+====
+
+Students and parents must:
+
+* clearly understand attendance
+* quickly detect absences
+* act fast (upload justification)
+
+==================================================
+FINAL REQUIREMENT
+=================
+
+Ensure strict data isolation:
+
+* A student ONLY sees their own records
+* A school ONLY sees its own students
+* No cross-school data leakage allowed
