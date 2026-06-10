@@ -1,0 +1,97 @@
+I need you to generate full demo data for my Supabase database.
+
+Context:
+- This is a school attendance system
+- Tables already exist: schools, teachers, sections, students, attendance, parents, justifications
+- Relationships:
+  - teachers belong to a school
+  - sections belong to a teacher
+  - students belong to a section and school
+  - parents belong to a student
+  - attendance belongs to a student
+
+Your task:
+
+1. CREATE 2 SCHOOLS
+- Insert 2 schools with realistic names
+
+2. CREATE TEACHERS
+- For EACH school:
+  - Create 3 teachers
+  - Each teacher must have:
+    - id
+    - name
+    - school_id
+
+3. CREATE SECTIONS
+- Each teacher must have 1 section
+- Section name example: "1A", "2B", etc.
+
+4. CREATE STUDENTS
+- For EACH teacher:
+  - Create 10 students
+- Total: 2 schools × 3 teachers × 10 students = 60 students
+
+Each student must have:
+- name
+- unique cup (important!)
+- school_id
+- section_id
+
+CUP format:
+- Example: SCH1-T1-ST01
+- Make ALL cups unique and clean (no spaces)
+
+5. CREATE PARENTS
+- For EACH student:
+  - Create 1 parent
+- Total: 60 parents
+
+Each parent:
+- name
+- student_id
+
+6. CREATE ATTENDANCE RECORDS
+- For EACH student:
+  - Create 5 attendance records
+- Total: 300 attendance rows
+
+Each record:
+- student_id
+- date (use recent dates)
+- block (1–3)
+- status:
+  - randomly "present" or "absent"
+
+7. CREATE SOME JUSTIFICATIONS
+- For SOME absent records:
+  - Insert justification rows (status: "pending")
+- Do NOT duplicate attendance_id (respect unique constraint)
+
+8. IMPORTANT RULES
+- Ensure ALL foreign keys are valid
+- Ensure NO null values
+- Ensure CUPs are UNIQUE
+- Ensure attendance.student_id matches existing students
+
+9. OUTPUT
+- Generate ONLY SQL inserts
+- Organized in order:
+  1. schools
+  2. teachers
+  3. sections
+  4. students
+  5. parents
+  6. attendance
+  7. justifications
+
+10. FINAL CHECK
+- After generation, include:
+  SELECT COUNT(*) FROM students;
+  SELECT COUNT(*) FROM attendance;
+
+Goal:
+After running this script:
+- /student?cup=XXX must work
+- /parent?cup=XXX must work
+- dashboards must show real data
